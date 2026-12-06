@@ -1,0 +1,36 @@
+# Python bytecode and local environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+
+# OS and editor files
+.DS_Store
+._*
+Thumbs.db
+.idea/
+.vscode/
+
+# Local datasets and generated training/evaluation outputs
+/data/
+/OUTPUTS/
+/runs/
+/lightning_logs/
+*.log
+events.out.tfevents.*
+
+# Model weights and checkpoints (download separately)
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+
+# Python packaging/build artifacts
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/

@@ -1,0 +1,65 @@
+# PoseTrack2021 | ViTPose-L
+SEED: 8888
+WORKERS: 16
+SAVE_RESULTS: true
+IMAGE_FORMAT: jpg
+WINDOWS_SIZE: 5
+OUTPUT_DIR: ./OUTPUTS/posetrack2021_large
+
+DATASET:
+  NAME: posetrack
+  JSON_DIR: ./data/PoseTrack2021/posetrack_person_search
+  IMG_DIR: ./data/PoseTrack2018  # Shared PoseTrack2018 images
+  TEST_IMG_DIR: ./data/PoseTrack2018
+  IS_POSETRACK18: true  # Uses PoseTrack18 frame numbering
+  INPUT_TYPE: spatiotemporal_window
+  BBOX_ENLARGE_FACTOR: 1.25
+
+MODEL:
+  METHOD: ReliaPose
+  CONFIG_FILE: ./vitpose/td-hm_ViTPose-large_8xb64-210e_coco-256x192.py
+  CHECKPOINT_FILE: ./vitpose/td-hm_ViTPose-large_8xb64-210e_coco-256x192-53609f55_20230314.pth
+  NUM_JOINTS: 17
+  EMBED_DIM: 1024
+  IMAGE_SIZE: [192, 256]
+  HEATMAP_SIZE: [48, 64]
+  SIGMA: 2
+
+LOSS:
+  USE_TARGET_WEIGHT: true
+  USE_DIFFERENT_JOINTS_WEIGHT: true
+  LAMBDA_AUX: 0.3
+
+TRAIN:  # BATCH_SIZE is the effective global batch size
+  BATCH_SIZE: 16
+  ACCUMULATION_STEPS: 1
+  BEGIN_EPOCH: 0
+  END_EPOCH: 10
+  OPTIMIZER: adamw
+  LR: 0.000005
+  BACKBONE_LR: 0.000005
+  WEIGHT_DECAY: 0.1
+  BETAS: [0.9, 0.999]
+  LR_SCHEDULER: StepLR
+  LR_STEP: 5
+  LR_FACTOR: 0.5
+  FLIP: true
+  SCALE_FACTOR: [0.35, 0.35]
+  ROT_FACTOR: 45
+  NUM_JOINTS_HALF_BODY: 8
+  PROB_HALF_BODY: 0.3
+  SHUFFLE: true
+  MOTION_AUGMENTATION: false
+  AUTO_RESUME: false
+  AUTO_RESUME_PATH: ''
+
+VAL:
+  BATCH_SIZE: 16
+  ANNOT_DIR: ./data/PoseTrack2021/posetrack_data/val
+  COCO_BBOX_FILE: ./data/DCPose/posetrack18_precomputed_boxes/val_boxes.json
+  USE_GT_BBOX: true
+  IMAGE_THRE: 0.2
+
+DEBUG:
+  VIS_SKELETON: false
+  VIS_BBOX: false
