@@ -13,7 +13,7 @@ Video human pose estimation benefits from temporal context but remains vulnerabl
 The dependency versions specified in `requirements.sh` include:
 
 - Python 3.11
-- PyTorch 2.0.0 and torchvision 0.15.1 with CUDA 11.8
+- PyTorch 2.0.1 and torchvision 0.15.2 with CUDA 11.8
 - MMCV 2.1.0, MMDetection 3.2.0, MMPose 1.3.1, and MMPreTrain 1.2.0
 - NumPy 1.26.4
 

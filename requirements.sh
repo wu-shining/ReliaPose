@@ -1,7 +1,7 @@
 # python3.11
 
-# Install PyTorch 2.0.0 with CUDA 11.8
-pip install torch==2.0.0+cu118 torchvision==0.15.1+cu118 --index-url https://download.pytorch.org/whl/cu118
+# Install PyTorch 2.0.1 and its matching torchvision with CUDA 11.8
+pip install torch==2.0.1+cu118 torchvision==0.15.2+cu118 --index-url https://download.pytorch.org/whl/cu118
 
 # Install mmcv, mmdet, mmpose, and mmpretrain
 pip install -U openmim
