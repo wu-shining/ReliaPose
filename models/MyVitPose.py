@@ -1,13 +1,11 @@
-import os
-import sys
-import torch
-import torch.nn as nn
-import numpy as np
-from mmpose.evaluation.functional import keypoint_pck_accuracy
-from utils.common import TRAIN_PHASE, VAL_PHASE
-import torch.nn.functional as F
-from mmpose.apis import init_model
 import logging
+
+import numpy as np
+import torch.nn as nn
+from mmpose.apis import init_model
+from mmpose.evaluation.functional import keypoint_pck_accuracy
+
+from utils.common import TRAIN_PHASE
 
 logger = logging.getLogger(__name__)
 
